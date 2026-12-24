@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <title>RPG Hub</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #101014;
+      color: #f4f4f5;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px;
+      background: #19191f;
+      border-bottom: 1px solid #34343d;
+    }
+    header h1 { margin: 0; color: #d34b4b; }
+    header p { color: #aaa; margin-bottom: 0; }
+    nav {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      overflow-x: auto;
+      background: #19191f;
+    }
+    nav button {
+      background: #292930;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 12px 16px;
+      white-space: nowrap;
+    }
+    nav button.active { background: #852d35; }
+    main { padding: 20px; max-width: 900px; margin: auto; }
+    .card {
+      background: #1d1d24;
+      border: 1px solid #363640;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 12px 0;
+    }
+    .card h3 { color: #e46b6b; }
+    .action {
+      background: #963c43;
+      color: white;
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button { cursor: pointer; }
+    footer { text-align: center; color: #888; padding: 25px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>RPG HUB</h1>
+    <p>Sua mesa de RPG começa aqui.</p>
+  </header>
+
+  <nav id="menu">
+    <button class="active" data-page="inicio">Início</button>
+    <button data-page="campanhas">Campanhas</button>
+    <button data-page="personagens">Personagens</button>
+    <button data-page="dados">Dados</button>
+    <button data-page="mapas">Mapas</button>
+    <button data-page="mestre">Mestre</button>
+  </nav>
+
+  <main id="conteudo">
+    <h2>Bem-vindo ao RPG Hub!</h2>
+    <p>Escolha uma ferramenta para começar.</p>
+    <div class="card">
+      <h3>Seu universo de RPG</h3>
+      <p>Organize campanhas, personagens e aventuras.</p>
+    </div>
+  </main>
+
+  <footer>RPG Hub • Sua aventura, suas regras.</footer>
+
+  <script>
+    const conteudo = document.getElementById("conteudo");
+    const menu = document.getElementById("menu");
+
+    const paginas = {
+      inicio: `<h2>Bem-vindo ao RPG Hub!</h2>
+        <p>Sua próxima aventura começa aqui.</p>
+        <div class="card"><h3>Central de RPG</h3>
+        <p>Explore as ferramentas disponíveis.</p></div>`,
+
+      campanhas: `<h2>Campanhas</h2>
+        <div class="card"><h3>Suas aventuras</h3>
+        <p>Em breve você poderá organizar suas campanhas.</p></div>`,
+
+      personagens: `<h2>Personagens</h2>
+        <div class="card"><h3>Fichas</h3>
+        <p>Em breve você poderá criar seus personagens.</p></div>`,
+
+      dados: `<h2>Rolagem de dados</h2>
+        <div class="card"><h3>Dado D20</h3>
+        <p id="resultado">Resultado: -</p>
+        <button class="action" id="rolar">Rolar D20</button></div>`,
+
+      mapas: `<h2>Mapas</h2>
+        <div class="card"><h3>Mapas de aventura</h3>
+        <p>Em breve teremos nosso editor de mapas.</p></div>`,
+
+      mestre: `<h2>Painel do Mestre</h2>
+        <div class="card"><h3>Ferramentas do mestre</h3>
+        <p>Prepare suas sessões e organize seus NPCs.</p></div>`
+    };
+
+    menu.addEventListener("click", function(event) {
+      const botao = event.target.closest("button[data-page]");
+      if (!botao) return;
+
+      const pagina = botao.dataset.page;
+      conteudo.innerHTML = paginas[pagina];
+
+      menu.querySelectorAll("button").forEach(b =>
+        b.classList.toggle("active", b === botao)
+      );
+
+      if (pagina === "dados") {
+        document.getElementById("rolar").addEventListener("click", () => {
+          document.getElementById("resultado").textContent =
+            "Resultado: " + (Math.floor(Math.random() * 20) + 1);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
